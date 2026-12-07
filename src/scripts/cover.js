@@ -80,7 +80,7 @@ class Cover extends H5P.EventDispatcher {
       coverMedium.params.visuals.fit = false;
     }
 
-    H5P.newRunnable(coverMedium, this.contentId, H5P.jQuery(this.visuals), false, { metadata: coverMedium.medatata } );
+    H5P.newRunnable(coverMedium, this.contentId, H5P.jQuery(this.visuals), false, { metadata: coverMedium.medatata });
 
     // Postparation
     if ((coverMedium.library || '').split(' ')[0] === 'H5P.Image') {

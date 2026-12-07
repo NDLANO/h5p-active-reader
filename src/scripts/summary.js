@@ -30,8 +30,8 @@ class Summary extends H5P.EventDispatcher {
     parent.on('bookCompleted', (event) => this.setBookComplete(event.data.completed));
     parent.on('toggleMenu', () => {
       const footer = document.querySelector('.h5p-interactive-book-summary-footer');
-      if ( footer && this.bookCompleted ) {
-        if ( this.parent.isMenuOpen() ) {
+      if (footer && this.bookCompleted) {
+        if (this.parent.isMenuOpen()) {
           footer.classList.add('menu-open');
         }
         else {
@@ -504,14 +504,14 @@ class Summary extends H5P.EventDispatcher {
       const score = document.createElement('div');
       score.classList.add('h5p-interactive-book-summary-section-score');
       score.innerHTML = '-';
-      if ( typeof section.instance.getScore === 'function') {
+      if (typeof section.instance.getScore === 'function') {
         score.innerHTML = this.l10n.scoreText.replace(
           '@score',
-          section.instance.getScore()).replace('@maxscore', section.instance.getMaxScore(),
-        );
+          section.instance.getScore()
+        ).replace('@maxscore', section.instance.getMaxScore(),);
       }
 
-      if ( section.taskDone) {
+      if (section.taskDone) {
         sectionRow.classList.add('h5p-interactive-book-summary-overview-section-details-task-done');
       }
       else {
@@ -536,7 +536,7 @@ class Summary extends H5P.EventDispatcher {
       sectionRowContainer.appendChild(score);
       sectionElements.push(sectionRow);
     }
-    if ( sectionElements.length) {
+    if (sectionElements.length) {
       const sectionRow = document.createElement('div');
       sectionRow.classList.add('h5p-interactive-book-summary-overview-section-score-header');
       const scoreHeader = document.createElement('div');
@@ -587,16 +587,16 @@ class Summary extends H5P.EventDispatcher {
       hasUnansweredInteractions
     } = this.createSectionList(chapter.sections.filter((section) => section.isTask), chapter.instance.subContentId);
 
-    if ( hasUnansweredInteractions === false) {
+    if (hasUnansweredInteractions === false) {
       wrapper.classList.add('h5p-interactive-book-summary-no-interactions');
     }
     const sectionSubheader = document.createElement('div');
     sectionSubheader.classList.add('h5p-interactive-book-summary-chapter-subheader');
-    if ( chapter.maxTasks ) {
+    if (chapter.maxTasks) {
       sectionSubheader.innerHTML = this.l10n.leftOutOfTotalCompleted.replace(
         '@left',
-        Math.max(chapter.maxTasks - chapter.tasksLeft, 0)).replace('@max', chapter.maxTasks,
-      );
+        Math.max(chapter.maxTasks - chapter.tasksLeft, 0)
+      ).replace('@max', chapter.maxTasks,);
     }
     else {
       sectionSubheader.innerHTML = this.l10n.noInteractions;
@@ -605,7 +605,7 @@ class Summary extends H5P.EventDispatcher {
     wrapper.appendChild(sectionSubheader);
 
     const sectionsContainer = document.createElement('ul');
-    if ( sections.length ) {
+    if (sections.length) {
       sections.map((section) => sectionsContainer.appendChild(section));
     }
     wrapper.appendChild(sectionsContainer);
@@ -829,8 +829,8 @@ class Summary extends H5P.EventDispatcher {
     }
 
     Array.from(document.querySelectorAll(
-      '.h5p-interactive-book-summary-footer')).forEach((element) => element.remove()
-    );
+      '.h5p-interactive-book-summary-footer'
+    )).forEach((element) => element.remove());
 
     container.append(this.wrapper);
 

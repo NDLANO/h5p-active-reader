@@ -237,7 +237,7 @@ class SideBar extends H5P.EventDispatcher {
       });
     }
 
-    if ( this.parent.hasSummary()) {
+    if (this.parent.hasSummary()) {
       chapters.push({
         sections: [],
         title: this.l10n.summaryHeader,
@@ -339,7 +339,7 @@ class SideBar extends H5P.EventDispatcher {
     }
 
     const chapter = this.chapters[chapterId];
-    if ( chapter.isSummary ) {
+    if (chapter.isSummary) {
       return;
     }
 
@@ -390,7 +390,7 @@ class SideBar extends H5P.EventDispatcher {
     const sectionsDivId = 'h5p-interactive-book-sectionlist-' + chapterId;
     chapterNode.classList.add('h5p-interactive-book-navigation-chapter');
 
-    if ( chapter.isSummary) {
+    if (chapter.isSummary) {
       chapterNode.classList.add('h5p-interactive-book-navigation-summary-button');
       const summary = this.parent.chapters[chapterId];
       const summaryButton = summary.instance.summaryMenuButton;
@@ -462,8 +462,8 @@ class SideBar extends H5P.EventDispatcher {
     // Collapse all but current chapters in menu and highlight current
     if (this.parent.activeChapter === chapterId) {
       chapterNode.querySelector(
-        '.h5p-interactive-book-navigation-chapter-button').classList.add('h5p-interactive-book-navigation-current'
-      );
+        '.h5p-interactive-book-navigation-chapter-button'
+      ).classList.add('h5p-interactive-book-navigation-current');
     }
     else {
       this.toggleChapter(chapterNode, true);
@@ -487,7 +487,10 @@ class SideBar extends H5P.EventDispatcher {
         for (let j = 0; j < headers.length; j++) {
           const header = headers[j];
           const sectionNode = this.createSectionLink(
-            chapterId, i, header.textContent, j
+            chapterId,
+            i,
+            header.textContent,
+            j
           );
           sectionLinks.push(sectionNode);
           sectionsWrapper.appendChild(sectionNode);

@@ -158,7 +158,7 @@ class PageContent extends H5P.EventDispatcher {
     }
 
     const chapter = this.chapters[chapterIndex];
-    if ( chapter.isSummary) {
+    if (chapter.isSummary) {
       const columnNode = this.columnNodes[chapterIndex];
 
       if (chapter.isInitialized) {
@@ -269,10 +269,7 @@ class PageContent extends H5P.EventDispatcher {
       const columnNode = document.createElement('div');
       const newInstance = new Summary({
         ...config,
-      },
-      this.parent,
-      this.getChapters(false)
-      );
+      }, this.parent, this.getChapters(false));
       this.parent.bubbleUp(newInstance, 'resize', this.parent);
 
       const chapter = {
@@ -457,7 +454,7 @@ class PageContent extends H5P.EventDispatcher {
    * Update footer.
    */
   updateFooter() {
-    if ( this.chapters.length === 0) {
+    if (this.chapters.length === 0) {
       return;
     }
     const activeChapter = this.parent.getActiveChapter();

@@ -172,7 +172,7 @@ export default class ActiveReader extends H5P.EventDispatcher {
           section: 'top',
         });
 
-        if ( this.hasCover()) {
+        if (this.hasCover()) {
           this.displayCover(this.mainWrapper);
         }
         this.isAnswerUpdated = false;
@@ -187,12 +187,7 @@ export default class ActiveReader extends H5P.EventDispatcher {
     this.getXAPIData = () => {
       const xAPIEvent = this.createXAPIEventTemplate('answered');
       this.addQuestionToXAPI(xAPIEvent);
-      xAPIEvent.setScoredResult(this.getScore(),
-        this.getMaxScore(),
-        this,
-        true,
-        this.getScore() === this.getMaxScore()
-      );
+      xAPIEvent.setScoredResult(this.getScore(), this.getMaxScore(), this, true, this.getScore() === this.getMaxScore());
 
       return {
         statement: xAPIEvent.data.statement,
@@ -282,7 +277,7 @@ export default class ActiveReader extends H5P.EventDispatcher {
      * @param {object[]} chapters Chapters.
      * @returns {boolean} True, if should have summary.
      */
-    this.hasSummary = (chapters = this.chapters ) => {
+    this.hasSummary = (chapters = this.chapters) => {
       return this.hasChaptersTasks(chapters) &&
         this.params.behaviour.displaySummary &&
         this.params.behaviour.displaySummary === true;
@@ -378,7 +373,7 @@ export default class ActiveReader extends H5P.EventDispatcher {
      * @param {number} ratio Ratio.
      */
     this.setWrapperClassFromRatio = (wrapper, ratio = this.getRatio()) => {
-      if ( ratio === this.currentRatio) {
+      if (ratio === this.currentRatio) {
         return;
       }
       this.breakpoints().forEach((item) => {
@@ -986,7 +981,7 @@ export default class ActiveReader extends H5P.EventDispatcher {
       this.setActivityStarted();
     }
 
-    if ( this.hasValidChapters() ) {
+    if (this.hasValidChapters()) {
       // Kickstart the statusbar
       this.statusBarHeader.updateStatusBar();
       this.statusBarFooter.updateStatusBar();
